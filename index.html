@@ -1,358 +1,370 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Code with Me</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/workspace/styles.css" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              slatebg: {
+                50: '#f6f8fb',
+              },
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                500: '#2563eb',
+                600: '#1d4ed8',
+              },
+              success: {
+                50: '#ecfdf5',
+                500: '#10b981',
+              },
+              warning: {
+                50: '#fffbeb',
+                500: '#f59e0b',
+              },
+              danger: {
+                50: '#fef2f2',
+                500: '#ef4444',
+              },
+              tealish: '#0ca5a1',
+            },
+            boxShadow: {
+              soft: '0 8px 24px rgba(16,24,40,.06)',
+            },
+            borderRadius: {
+              xl2: '1.125rem',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html, body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    </style>
   </head>
-  <body class="bg-black">
-    <!-- navbar -->
-    <nav class="navbar navbar-expand-lg bg-body-tertiary"data-bs-theme="dark">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">Code with Me</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
-              </li>
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#our-section" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  Our Services
-                </a>
-                <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="#">Free Lectures</a></li>
-                  <li><a class="dropdown-item" href="#">Paid Courses</a></li>
-                  <li><hr class="dropdown-divider"></li>
-                  <li><a class="dropdown-item" href="#">Training Programmes</a></li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">About Us</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#contact-us">Contact Us</a>
-              </li>
-            </ul>
-            <form class="d-flex" role="search">
-              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-              <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
-          </div>
-        </div>
-      </nav>
-    
-
-    <!-- Carousal -->
-    <div id="carouselExampleCaptions" class="carousel slide">
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        </div>
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="/close-up-man-writing-code-laptop.jpg" class="d-block w-100" alt="...">
-            <div class="carousel-caption d-none d-md-block">
-              <h5>Code is Imagination</h5>
-              <p>the faculty or action of forming new ideas, or images or concepts of external objects not present to the senses.</p>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <img src="/coding-man.jpg" class="d-block w-100" alt="...">
-            <div class="carousel-caption d-none d-md-block">
-              <h5>Code is Life</h5>
-              <p>Life is a quality that distinguishes matter that has biological processes.</p>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <img src="/programming-background-collage.jpg" class="d-block w-100" alt="...">
-            <div class="carousel-caption d-none d-md-block">
-              <h5>Code to Inspire</h5>
-              <p>to fill someone with confidence and desire to do something</p>
-            </div>
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
+  <body class="min-h-screen bg-slatebg-50 text-slate-800">
+    <div class="max-w-[1200px] mx-auto p-6 md:p-8">
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-2xl md:text-[28px] font-semibold tracking-tight">Welcome back</h1>
+        <p class="text-slate-500 text-sm">Welcome to dashboard</p>
       </div>
 
-    <!-- Our Services -->
-     <section id="our-section">
-        <h1 class="text-center text-white mt-5">Our Services</h1>
-     <div class="container"></div>
-    <div class="row mb-2 mt-5">
-        <div class="col-md-6">
-          <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-            <div class="col p-4 d-flex flex-column position-static">
-              <strong class="d-inline-block mb-2 text-primary">Welcome to Coding</strong>
-              <h3 class="mb-0 text-primary">Lets Begin</h3>
-              <div class="mb-1 text-secondary">Nov 12</div>
-              <p class="card-text mb-auto text-secondary">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
-              <a href="#" class="icon-link gap-1 icon-link-hover stretched-link">
-                Continue reading
-                <svg class="bi"><use xlink:href="#chevron-right"></use></svg>
-              </a>
-            </div>
-            <div class="col-auto d-none d-lg-block">
-                <img src="/thumbnail1.jpeg" alt="" class="bd-placeholder-img" width="200" height="250">
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-            <div class="col p-4 d-flex flex-column position-static">
-              <strong class="d-inline-block mb-2 text-primary">Design Patterns</strong>
-              <h3 class="mb-0 text-primary">Architecture...</h3>
-              <div class="mb-1 text-secondary">Nov 11</div>
-              <p class="mb-auto text-secondary">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
-              <a href="#" class="icon-link gap-1 icon-link-hover stretched-link">
-                Continue reading
-                <svg class="bi"><use xlink:href="#chevron-right"></use></svg>
-              </a>
-            </div>
-            <div class="col-auto d-none d-lg-block">
-                <img src="/thumbnail2.jpg" alt="" class="bd-placeholder-img" width="200" height="250">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Us -->
-     <section class="contact-us"></section>
-    <div class="container text-white">
-        <main>
-          <div class="py-5 text-center">
-            <img class="d-block mx-auto mb-4 text-primary" src="/form1.jpeg" alt="" width="72" height="57">
-            <h2>Checkout form</h2>
-            <p class="lead">Read the instructions: Before you start filling out the form, read any notes or instructions on the pop-up page.</p>
-          </div>
-      
-          <div class="row g-5">
-            <div class="col-md-5 col-lg-4 order-md-last">
-              <h4 class="d-flex justify-content-between align-items-center mb-3">
-                <span class="text-primary">Your cart</span>
-                <span class="badge bg-primary rounded-pill">3</span>
-              </h4>
-              <ul class="list-group mb-3">
-                <li class="list-group-item d-flex justify-content-between lh-sm">
-                  <div>
-                    <h6 class="my-0">Product name</h6>
-                    <small class="text-body-secondary">Brief description</small>
-                  </div>
-                  <span class="text-body-secondary">$12</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between lh-sm">
-                  <div>
-                    <h6 class="my-0">Second product</h6>
-                    <small class="text-body-secondary">Brief description</small>
-                  </div>
-                  <span class="text-body-secondary">$8</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between lh-sm">
-                  <div>
-                    <h6 class="my-0">Third item</h6>
-                    <small class="text-body-secondary">Brief description</small>
-                  </div>
-                  <span class="text-body-secondary">$5</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between bg-body-tertiary">
-                  <div class="text-success">
-                    <h6 class="my-0">Promo code</h6>
-                    <small>EXAMPLECODE</small>
-                  </div>
-                  <span class="text-success">−$5</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between">
-                  <span>Total (USD)</span>
-                  <strong>$20</strong>
-                </li>
-              </ul>
-      
-              <form class="card p-2">
-                <div class="input-group">
-                  <input type="text" class="form-control" placeholder="Promo code">
-                  <button type="submit" class="btn btn-secondary">Redeem</button>
+      <div class="grid grid-cols-12 gap-6">
+        <!-- Left column: summary + actions -->
+        <div class="col-span-12 lg:col-span-5 space-y-6">
+          <!-- Balance card -->
+          <div class="rounded-2xl bg-gradient-to-br from-orange-400 to-orange-300 text-white p-5 shadow-soft">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-white/85 text-sm">Balance</p>
+                <div class="mt-2 flex items-end gap-2">
+                  <span class="text-3xl font-extrabold tracking-tight">$55,756</span>
                 </div>
-              </form>
+                <p class="mt-3 text-xs text-white/90">6.3% then last month</p>
+              </div>
+              <button class="grid place-items-center h-9 w-9 rounded-full bg-white/25 hover:bg-white/30 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
+                  <path d="M7 17L17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </button>
             </div>
-            <div class="col-md-7 col-lg-8">
-              <h4 class="mb-3">Billing address</h4>
-              <form class="needs-validation" novalidate="">
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <label for="firstName" class="form-label">First name</label>
-                    <input type="text" class="form-control" id="firstName" placeholder="" value="" required="">
-                    <div class="invalid-feedback">
-                      Valid first name is required.
-                    </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="grid grid-cols-2 gap-4">
+            <button class="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white h-16 shadow-soft flex items-center justify-center gap-3">
+              <span class="inline-grid h-8 w-8 place-items-center rounded-full bg-white/20">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+              <span class="font-medium">Deposit</span>
+            </button>
+            <button class="rounded-2xl bg-primary-600 hover:bg-primary-700 text-white h-16 shadow-soft flex items-center justify-center gap-3">
+              <span class="inline-grid h-8 w-8 place-items-center rounded-full bg-white/20">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
+                  <path d="M17 10l4 4-4 4" /><path d="M3 12h18" />
+                </svg>
+              </span>
+              <span class="font-medium">Send Money</span>
+            </button>
+          </div>
+
+          <!-- Accounts card -->
+          <div class="rounded-2xl bg-gradient-to-br from-teal-700 to-teal-600 text-white p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-white/85 text-sm">Accounts</p>
+                <p class="mt-2 text-sm text-white/90">Start investing and<br />trading on coinbase</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <button class="rounded-xl bg-white/15 hover:bg-white/20 px-4 py-2 text-sm font-medium">Get Instant<br />Loans Now</button>
+                <div class="h-16 w-20 rounded-xl border-2 border-dashed border-white/30"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: spending chart -->
+        <div class="col-span-12 lg:col-span-7">
+          <div class="rounded-2xl bg-white p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-wide text-slate-500">Spending</p>
+                <div class="mt-1 flex items-end gap-2">
+                  <span class="text-2xl font-extrabold">1,400</span>
+                  <span class="rounded-md bg-success-50 text-success-500 text-xs px-1.5 py-0.5 font-medium">+3.1%</span>
+                </div>
+              </div>
+              <button class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50">
+                7 Days
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 opacity-70"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+            <!-- Chart -->
+            <div class="mt-4">
+              <div class="chart-grid relative h-56">
+                <!-- bars -->
+                <div class="absolute inset-0 flex items-end justify-between px-2">
+                  <div class="chart-bar h-[52px]"></div>
+                  <div class="chart-bar h-[116px]"></div>
+                  <div class="chart-bar h-[84px]"></div>
+                  <div class="chart-bar h-[168px]"></div>
+                  <div class="chart-bar h-[104px]"></div>
+                  <div class="chart-bar h-[112px]"></div>
+                  <div class="chart-bar h-[136px]"></div>
+                </div>
+                <!-- y-axis labels -->
+                <div class="absolute left-0 top-0 bottom-6 -translate-x-1 text-[10px] leading-none text-slate-400 space-y-[38px] pl-1">
+                  <div>40K</div>
+                  <div>30K</div>
+                  <div>20K</div>
+                  <div>10K</div>
+                </div>
+              </div>
+              <div class="mt-2 grid grid-cols-7 text-center text-xs text-slate-500">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pay your Bills -->
+        <div class="col-span-12 lg:col-span-7">
+          <div class="rounded-2xl bg-white p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Pay your Bills</h3>
+              <button class="rounded-lg border border-slate-200 px-2.5 py-1 text-sm text-slate-600 hover:bg-slate-50">•••</button>
+            </div>
+            <div class="mt-4 grid grid-cols-5 gap-4">
+              <button class="bill-btn">
+                <span class="bill-icon bg-indigo-50 text-indigo-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M11 2a1 1 0 011 1v1.06A7.002 7.002 0 0118 11h1a1 1 0 110 2h-1a7.002 7.002 0 01-6 6.93V21a1 1 0 11-2 0v-1.07A7.002 7.002 0 016 13H5a1 1 0 110-2h1a7.002 7.002 0 016-6.94V3a1 1 0 011-1z"/></svg>
+                </span>
+                <span class="bill-text">Electricity</span>
+              </button>
+              <button class="bill-btn">
+                <span class="bill-icon bg-orange-50 text-orange-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="h-5 w-5"><path d="M12 2l4 4-4 4-4-4 4-4zm0 8l4 4-4 4-4-4 4-4z"/></svg>
+                </span>
+                <span class="bill-text">Gas</span>
+              </button>
+              <button class="bill-btn">
+                <span class="bill-icon bg-emerald-50 text-emerald-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5"><path stroke-width="1.8" d="M12 2C9 6 5 8 5 12a7 7 0 1014 0c0-4-4-6-7-10z"/></svg>
+                </span>
+                <span class="bill-text">Water</span>
+              </button>
+              <button class="bill-btn">
+                <span class="bill-icon bg-sky-50 text-sky-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </span>
+                <span class="bill-text">SWIFT</span>
+              </button>
+              <button class="bill-btn">
+                <span class="bill-icon bg-rose-50 text-rose-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path d="M3 7h18"/><path d="M6 7v10a2 2 0 002 2h8a2 2 0 002-2V7"/></svg>
+                </span>
+                <span class="bill-text">Office</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Transaction -->
+        <div class="col-span-12 lg:col-span-5">
+          <div class="rounded-2xl bg-white p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Recent Transaction</h3>
+              <button class="rounded-lg border border-slate-200 px-2.5 py-1 text-sm text-slate-600 hover:bg-slate-50">•••</button>
+            </div>
+            <div class="mt-4 space-y-4">
+              <!-- item -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 grid place-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
                   </div>
-      
-                  <div class="col-sm-6">
-                    <label for="lastName" class="form-label">Last name</label>
-                    <input type="text" class="form-control" id="lastName" placeholder="" value="" required="">
-                    <div class="invalid-feedback">
-                      Valid last name is required.
-                    </div>
+                  <div>
+                    <p class="font-medium leading-none">Shopping</p>
+                    <p class="text-slate-500 text-xs mt-1">West Mart Complex</p>
                   </div>
-      
-                  <div class="col-12">
-                    <label for="username" class="form-label">Username</label>
-                    <div class="input-group has-validation">
-                      <span class="input-group-text">@</span>
-                      <input type="text" class="form-control" id="username" placeholder="Username" required="">
-                    <div class="invalid-feedback">
-                        Your username is required.
+                </div>
+                <div class="text-rose-600 font-semibold">-$1,500</div>
+              </div>
+              <!-- item -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-xl bg-slate-100 text-slate-700 grid place-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="h-5 w-5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-medium leading-none">Apple Payment</p>
+                    <p class="text-slate-500 text-xs mt-1">Payment Received</p>
+                  </div>
+                </div>
+                <div class="text-emerald-600 font-semibold">-$2,000</div>
+              </div>
+              <!-- item -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-xl bg-sky-50 text-sky-600 grid place-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5" stroke-width="1.8"><path d="M3 12h18M7 12v5a2 2 0 002 2h6a2 2 0 002-2v-5"/><path d="M7 7h10v5H7z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-medium leading-none">Paypal Payment</p>
+                    <p class="text-slate-500 text-xs mt-1">Payment Received</p>
+                  </div>
+                </div>
+                <div class="text-rose-600 font-semibold">-$1,000</div>
+              </div>
+              <!-- item -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 grid place-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5" stroke-width="1.8"><path d="M10 21l11-11a2.828 2.828 0 00-4-4L6 17l-2 5 5-1z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-medium leading-none">Air Ticket</p>
+                    <p class="text-slate-500 text-xs mt-1">Emirates Airline</p>
+                  </div>
+                </div>
+                <div class="text-amber-600 font-semibold">-$500</div>
+              </div>
+              <!-- item -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-xl bg-teal-50 text-teal-600 grid place-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-5 w-5" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-medium leading-none">Credit Card Bill</p>
+                    <p class="text-slate-500 text-xs mt-1">Credit card payment</p>
+                  </div>
+                </div>
+                <div class="text-emerald-600 font-semibold">-$2,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transactions table -->
+        <div class="col-span-12 lg:col-span-7">
+          <div class="rounded-2xl bg-white p-5 shadow-soft">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Transactions</h3>
+              <button class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50">
+                Newest
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 opacity-70"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="mt-4 overflow-hidden rounded-xl border border-slate-100">
+              <table class="min-w-full">
+                <thead>
+                  <tr class="bg-slate-800 text-white text-left text-sm">
+                    <th class="px-4 py-3 font-medium">Name</th>
+                    <th class="px-4 py-3 font-medium">Status</th>
+                    <th class="px-4 py-3 font-medium">Date</th>
+                    <th class="px-4 py-3 font-medium text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-3">
+                        <div class="avatar bg-emerald-100 text-emerald-700">JD</div>
+                        <span class="font-medium">John Doe</span>
                       </div>
-                    </div>
-                  </div>
-      
-                  <div class="col-12">
-                    <label for="email" class="form-label">Email <span class="text-body-secondary">(Optional)</span></label>
-                    <input type="email" class="form-control" id="email" placeholder="you@example.com">
-                    <div class="invalid-feedback">
-                      Please enter a valid email address for shipping updates.
-                    </div>
-                  </div>
-      
-                  <div class="col-12">
-                    <label for="address" class="form-label">Address</label>
-                    <input type="text" class="form-control" id="address" placeholder="1234 Main St" required="">
-                    <div class="invalid-feedback">
-                      Please enter your shipping address.
-                    </div>
-                  </div>
-      
-                  <div class="col-12">
-                    <label for="address2" class="form-label">Address 2 <span class="text-body-secondary">(Optional)</span></label>
-                    <input type="text" class="form-control" id="address2" placeholder="Apartment or suite">
-                  </div>
-      
-                  <div class="col-md-5">
-                    <label for="country" class="form-label">Country</label>
-                    <select class="form-select" id="country" required="">
-                      <option value="">Choose...</option>
-                      <option>United States</option>
-                    </select>
-                    <div class="invalid-feedback">
-                      Please select a valid country.
-                    </div>
-                  </div>
-      
-                  <div class="col-md-4">
-                    <label for="state" class="form-label">State</label>
-                    <select class="form-select" id="state" required="">
-                      <option value="">Choose...</option>
-                      <option>California</option>
-                    </select>
-                    <div class="invalid-feedback">
-                      Please provide a valid state.
-                    </div>
-                  </div>
-      
-                  <div class="col-md-3">
-                    <label for="zip" class="form-label">Zip</label>
-                    <input type="text" class="form-control" id="zip" placeholder="" required="">
-                    <div class="invalid-feedback">
-                      Zip code required.
-                    </div>
-                  </div>
-                </div>
-      
-                <hr class="my-4">
-      
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input" id="same-address">
-                  <label class="form-check-label" for="same-address">Shipping address is the same as my billing address</label>
-                </div>
-      
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input" id="save-info">
-                  <label class="form-check-label" for="save-info">Save this information for next time</label>
-                </div>
-      
-                <hr class="my-4">
-      
-                <h4 class="mb-3">Payment</h4>
-      
-                <div class="my-3">
-                  <div class="form-check">
-                    <input id="credit" name="paymentMethod" type="radio" class="form-check-input" checked="" required="">
-                    <label class="form-check-label" for="credit">Credit card</label>
-                  </div>
-                  <div class="form-check">
-                    <input id="debit" name="paymentMethod" type="radio" class="form-check-input" required="">
-                    <label class="form-check-label" for="debit">Debit card</label>
-                  </div>
-                  <div class="form-check">
-                    <input id="paypal" name="paymentMethod" type="radio" class="form-check-input" required="">
-                    <label class="form-check-label" for="paypal">PayPal</label>
-                  </div>
-                </div>
-      
-                <div class="row gy-3">
-                  <div class="col-md-6">
-                    <label for="cc-name" class="form-label">Name on card</label>
-                    <input type="text" class="form-control" id="cc-name" placeholder="" required="">
-                    <small class="text-body-secondary">Full name as displayed on card</small>
-                    <div class="invalid-feedback">
-                      Name on card is required
-                    </div>
-                  </div>
-      
-                  <div class="col-md-6">
-                    <label for="cc-number" class="form-label">Credit card number</label>
-                    <input type="text" class="form-control" id="cc-number" placeholder="" required="">
-                    <div class="invalid-feedback">
-                      Credit card number is required
-                    </div>
-                  </div>
-      
-                  <div class="col-md-3">
-                    <label for="cc-expiration" class="form-label">Expiration</label>
-                    <input type="text" class="form-control" id="cc-expiration" placeholder="" required="">
-                    <div class="invalid-feedback">
-                      Expiration date required
-                    </div>
-                  </div>
-      
-                  <div class="col-md-3">
-                    <label for="cc-cvv" class="form-label">CVV</label>
-                    <input type="text" class="form-control" id="cc-cvv" placeholder="" required="">
-                    <div class="invalid-feedback">
-                      Security code required
-                    </div>
-                  </div>
-                </div>
-      
-                <hr class="my-4">
-      
-                <button class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</button>
-              </form>
+                    </td>
+                    <td class="px-4 py-3">
+                      <span class="badge badge-warn">In progress</span>
+                    </td>
+                    <td class="px-4 py-3 text-slate-500">16 Jul, 2025</td>
+                    <td class="px-4 py-3 text-right font-semibold">$17,000</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-3">
+                        <div class="avatar bg-sky-100 text-sky-700">AS</div>
+                        <span class="font-medium">Alex Smit</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <span class="badge badge-success">Completed</span>
+                    </td>
+                    <td class="px-4 py-3 text-slate-500">16 Jul, 2025</td>
+                    <td class="px-4 py-3 text-right font-semibold">$17,000</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-3">
+                        <div class="avatar bg-emerald-100 text-emerald-700">JD</div>
+                        <span class="font-medium">John Doe</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <span class="badge badge-danger">Cancel</span>
+                    </td>
+                    <td class="px-4 py-3 text-slate-500">16 Jul, 2025</td>
+                    <td class="px-4 py-3 text-right font-semibold">$17,000</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-4 py-3">
+                      <div class="flex items-center gap-3">
+                        <div class="avatar bg-sky-100 text-sky-700">AS</div>
+                        <span class="font-medium">Alex Smit</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <span class="badge badge-success">Completed</span>
+                    </td>
+                    <td class="px-4 py-3 text-slate-500">16 Jul, 2025</td>
+                    <td class="px-4 py-3 text-right font-semibold">$17,000</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
-        </main>
-      
-        <footer class="my-5 pt-5 text-body-primary text-center text-small">
-          <p class="mb-1">© 2016–2024 iParagon</p>
-          <ul class="list-inline">
-            <li class="list-inline-item"><a href="#">Privacy</a></li>
-            <li class="list-inline-item"><a href="#">Terms</a></li>
-            <li class="list-inline-item"><a href="#">Support</a></li>
-          </ul>
-        </footer>
+        </div>
       </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    </div>
   </body>
 </html>
