@@ -1,0 +1,58 @@
+/* Custom small styles to complement Tailwind for the dashboard look */
+
+.chart-grid {
+  background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 100% 38px;
+  border-left: 2px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 2px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+}
+.chart-bar {
+  width: 40px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.25), rgba(37, 99, 235, 0.15));
+  outline: 1px solid rgba(37, 99, 235, 0.25);
+}
+.chart-bar:nth-child(4) {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.6), rgba(37, 99, 235, 0.3));
+  outline: 1px solid rgba(37, 99, 235, 0.5);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 9999px;
+}
+.badge-success { background: #ecfdf5; color: #059669; }
+.badge-danger { background: #fef2f2; color: #ef4444; }
+.badge-warn { background: #fffbeb; color: #b45309; }
+
+.bill-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 1rem;
+  background: white;
+  transition: background-color .2s ease;
+}
+.bill-btn:hover { background: #f8fafc; }
+.bill-icon {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+}
+.bill-text { font-weight: 600; font-size: 14px; color: #0f172a; }
